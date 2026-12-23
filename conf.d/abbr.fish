@@ -19,5 +19,3 @@ abbr -a kill-docker 'docker kill (docker ps -q) && docker rm (docker ps -a -q)'
 abbr -a cc 'claude --permission-mode auto'
 abbr -a ccb 'claude --dangerously-skip-permissions'
 abbr -a cx "codex --dangerously-bypass-approvals-and-sandbox"
-abbr -a cx-le "codex-le --dangerously-bypass-approvals-and-sandbox"
-abbr -a cxp "codexp --dangerously-bypass-approvals-and-sandbox"
