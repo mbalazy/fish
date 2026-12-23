@@ -20,8 +20,6 @@ set -gx MANPAGER 'nvim +Man!'
 set -gx LESS iMRS
 
 set -gx OLLAMA_API_BASE http://127.0.0.1:11434
-set -gx ATLASSIAN_BASE_URL https://example.atlassian.net/
-set -gx ATLASSIAN_EMAIL user@example.com
 
 # Skip the system gitconfig lookup. Starship (gitoxide) locates it by spawning
 # `git` from PATH, which on macOS is the Xcode shim (~25ms per prompt). The

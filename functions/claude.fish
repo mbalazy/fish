@@ -1,12 +1,14 @@
-# Claude Code: company Team account inside the company repos, personal
-# Max account everywhere else. Separate config dirs = separate credentials
-# and MCP, no logout/login needed. See also claudep / claudec.
+# Claude Code: the account is picked by directory. `claude_profiles`, set in the
+# local config (conf.d/zz-local.fish), holds "DIR=FUNCTION" pairs: the first DIR
+# that prefixes $PWD names the function that launches claude there. Everywhere
+# else the personal account runs. See also claudep / claudec.
 function claude
-    if string match -q "/Users/mart/repos/company*" (pwd)
-        env CLAUDE_CONFIG_DIR=$HOME/.claude-company python3 $HOME/.claude/scripts/mcp-inherit-worktree.py
-        command env CLAUDE_CONFIG_DIR=$HOME/.claude-company claude $argv
-    else
-        python3 $HOME/.claude/scripts/mcp-inherit-worktree.py
-        command claude $argv
+    for rule in $claude_profiles
+        set -l kv (string split -m1 = -- $rule)
+        if string match -q -- "$kv[1]*" $PWD
+            $kv[2] $argv
+            return
+        end
     end
+    claudep $argv
 end

@@ -7,6 +7,13 @@
 # usage: ccs [extra claude args]      CCS_DRY=1 ccs -> print the command only
 function ccs --description 'claude for solo runs: bypass + 400k window + ask-rule-safe'
     set -l cmd claude --dangerously-skip-permissions --autocompact 400k
+    # The local config may name another launcher for this directory (an account
+    # whose organisation disables bypass, say): its hook prints the command,
+    # one word per line, or nothing.
+    if functions -q __ccs_local_cmd
+        set -l alt (__ccs_local_cmd)
+        test -n "$alt"; and set cmd $alt
+    end
     set -l root (git rev-parse --show-toplevel 2>/dev/null); or set root $PWD
     set -l shared $root/.claude/settings.json
     if test -f $shared
