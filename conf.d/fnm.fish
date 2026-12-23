@@ -53,7 +53,9 @@ function __fnm_lite --on-variable PWD
     test -z "$f"; and return
     read -l want <$f
     set want v(string trim -l -c v (string trim $want))
-    set -l base "$HOME/Library/Application Support/fnm/node-versions"
+    # fnm's data dir differs per machine (XDG vs the old macOS default).
+    set -l base "$HOME/.local/share/fnm/node-versions"
+    test -d $base; or set base "$HOME/Library/Application Support/fnm/node-versions"
     set -l dirs $base/$want/installation/bin $base/$want.*/installation/bin
     set -l dir (path filter -d $dirs)[-1]
     test -n "$dir"; or return

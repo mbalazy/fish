@@ -8,7 +8,10 @@ set -gx GOPATH $HOME/.local/share/go
 
 set -gx ANDROID_SDK_ROOT $HOME/Library/Android/sdk
 set -gx ANDROID_HOME $HOME/Library/Android/sdk
-set -gx JAVA_HOME /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home
+# Without this, SDK tools follow XDG_CONFIG_HOME and put AVDs and adb keys in
+# ~/.config/.android, where Android Studio does not look.
+set -gx ANDROID_USER_HOME $HOME/.android
+set -gx JAVA_HOME /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
 
 set -gx DOTNET_ROOT /opt/homebrew/opt/dotnet@8/libexec
 set -gx ASPNETCORE_ENVIRONMENT Development
