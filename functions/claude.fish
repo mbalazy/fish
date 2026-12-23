@@ -3,6 +3,7 @@
 # that prefixes $PWD names the function that launches claude there. Everywhere
 # else the personal account runs. See also claudep / claudec.
 function claude
+    __fish_local_load
     for rule in $claude_profiles
         set -l kv (string split -m1 = -- $rule)
         if string match -q -- "$kv[1]*" $PWD

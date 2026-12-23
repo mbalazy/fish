@@ -6,6 +6,7 @@
 # the solo skill's launch-check.sh verifies that at Step 0.
 # usage: ccs [extra claude args]      CCS_DRY=1 ccs -> print the command only
 function ccs --description 'claude for solo runs: bypass + 400k window + ask-rule-safe'
+    __fish_local_load
     set -l cmd claude --dangerously-skip-permissions --autocompact 400k
     # The local config may name another launcher for this directory (an account
     # whose organisation disables bypass, say): its hook prints the command,
